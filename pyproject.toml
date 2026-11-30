@@ -1,0 +1,17 @@
+[project]
+name = "cybrot-android-forensics-tools"
+version = "0.3.0"
+description = "Modular Windows case-management and Android SQLite artifact review utility"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Dhananjay Mahapatra" },
+]
+dependencies = []
+
+[tool.cybrot]
+addon-api-version = 1
+desktop-ui = "Tkinter"
+case-database = "SQLite"
+
