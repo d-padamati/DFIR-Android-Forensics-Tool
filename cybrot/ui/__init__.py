@@ -1,0 +1,1 @@
+"""Cybrot desktop UI package."""

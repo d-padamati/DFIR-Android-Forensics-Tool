@@ -1,0 +1,7 @@
+{
+  "id": "sqlite_viewer",
+  "name": "SQLite Viewer",
+  "version": "1.0.0",
+  "api_version": 1,
+  "description": "Inspect tables and rows from SQLite evidence files using read-only connections."
+}

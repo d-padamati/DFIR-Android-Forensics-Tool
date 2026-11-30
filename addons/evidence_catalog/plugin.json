@@ -1,0 +1,7 @@
+{
+  "id": "evidence_catalog",
+  "name": "Evidence Catalog",
+  "version": "1.0.0",
+  "api_version": 1,
+  "description": "Review imported evidence metadata, hash status, duplicates, and source locations."
+}

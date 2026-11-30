@@ -1,0 +1,7 @@
+{
+  "id": "report_export",
+  "name": "Case Report",
+  "version": "1.0.0",
+  "api_version": 1,
+  "description": "Export an HTML case inventory with evidence hashes and audit history."
+}

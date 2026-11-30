@@ -1,0 +1,7 @@
+{
+  "id": "timeline",
+  "name": "Timeline",
+  "version": "1.0.0",
+  "api_version": 1,
+  "description": "Review supported parsed events in time order with source references."
+}

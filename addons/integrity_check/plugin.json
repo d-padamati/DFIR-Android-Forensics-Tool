@@ -1,0 +1,7 @@
+{
+  "id": "integrity_check",
+  "name": "Integrity Check",
+  "version": "1.0.0",
+  "api_version": 1,
+  "description": "Recalculate evidence hashes and record a comparison in the case audit log."
+}

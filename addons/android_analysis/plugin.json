@@ -1,0 +1,7 @@
+{
+  "id": "android_analysis",
+  "name": "Android Analysis",
+  "version": "1.0.0",
+  "api_version": 1,
+  "description": "Extract supported SMS, call, contact, and Chrome history records from Android SQLite databases."
+}

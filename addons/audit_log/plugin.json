@@ -1,0 +1,7 @@
+{
+  "id": "audit_log",
+  "name": "Audit Log",
+  "version": "1.0.0",
+  "api_version": 1,
+  "description": "Browse case events and recorded processing actions."
+}
