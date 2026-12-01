@@ -1,0 +1,1 @@
+"""Cybrot File Inspector add-on."""

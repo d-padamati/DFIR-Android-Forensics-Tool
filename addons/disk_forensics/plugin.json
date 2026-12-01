@@ -1,0 +1,7 @@
+{
+  "id": "disk_forensics",
+  "name": "Disk Forensics",
+  "version": "0.1.0",
+  "api_version": 1,
+  "description": "Read-only disk image analysis, partition detection, filesystem identification, and forensic examination."
+}

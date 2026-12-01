@@ -1,7 +1,55 @@
+# Python caches and environments
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 .build-venv/
 .venv/
+venv/
+
+# Generated builds and logs
 build/
 dist/
+*.exe
 *.log
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Private evidence, cases and recovery output
+cases/
+evidence/
+recovered/
+carving_output/
+recovery_output/
+*.img
+*.raw
+*.dd
+*.e01
+*.E01
+*.db
+*.sqlite
+*.sqlite3
+*-wal
+*-shm
+*-journal
+recovery_manifest.json
+
+# Review approved synthetic fixtures before explicitly staging them.
+
+/cybrot-android-forensics-tools-main/
+
+__MACOSX/
+.DS_Store
+._*

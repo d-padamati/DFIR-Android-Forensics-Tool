@@ -1,0 +1,8 @@
+
+{
+    "id": "file_inspector",
+    "name": "File Inspector",
+    "version": "1.0.0",
+    "description": "Read-only file metadata, signature identification, hexadecimal previews and SHA-256 verification.",
+    "api_version": 1
+}
