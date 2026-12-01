@@ -1,13 +1,13 @@
 # Cybrot Android Forensics Tool
 
-**Current version: 0.2.0**  
+**Base release: 0.2.0 | Development snapshot for team review**  
 Desktop case and Android artifact review tool with a modular core and optional add-ons.
 
 Cybrot is a modular desktop application for organizing Android investigation cases. The core handles case creation, local SQLite metadata, evidence references, hashing, and shared APIs. Optional features load from separate add-on folders.
 
 ## Install from source
 
-Requirements: Windows 10 or later, or macOS 12 or later, and Python 3.10+ with Tkinter. The application uses only the Python standard library; `requirements.txt` documents runtime packages (currently none).
+Requirements: Windows 10 or later, or macOS 12 or later, and Python 3.10+ with Tkinter. Install the dependencies listed in `requirements.txt`. Disk Forensics also requires The Sleuth Kit command-line tools (`fsstat`, `fls`, `tsk_recover`) for filesystem examination and recovery.
 
 See [INSTALLATION.md](INSTALLATION.md) for the full requirements installation command, platform prerequisites, and launch instructions.
 
@@ -26,7 +26,7 @@ chmod +x install_macos.sh run_cybrot.sh
 ./run_cybrot.sh
 ```
 
-Use Python 3.10 or newer with Tkinter. The Python.org installers are recommended; some macOS Python installations may need separate Tcl/Tk support. The installer creates a project-local `.venv` and installs `requirements.txt` into it. Runtime packages are currently all in the Python standard library.
+Use Python 3.10 or newer with Tkinter. The Python.org installers are recommended; some macOS Python installations may need separate Tcl/Tk support. The installer creates a project-local `.venv` and installs `requirements.txt` into it. Check the current requirements file for runtime dependencies.
 
 Alternatively, run without a virtual environment using `python app.py` (Windows) or `python3 app.py` (macOS).
 
@@ -53,6 +53,46 @@ The build folder includes `README.txt`. To make a portable archive after buildin
 
 Cybrot currently references source evidence in place; it does not copy source files. Keep those files at their recorded paths. The parser supports recognized Android SMS, call log, contacts, and Chrome History SQLite layouts. Integrity checks and reports do not replace a validated forensic acquisition process. The report includes inventory and parsed records only from supported databases.
 
+## Development updates for review
+
+| Module | Current development scope |
+| --- | --- |
+| Disk Forensics | RAW image analysis, partition and filesystem identification, deleted-file listing and recovery through Sleuth Kit, SHA-256 checks and recovery manifests. |
+| File carving | Bounded synthetic sample carving, offsets and hashes; separate preliminary PNG, JPEG, PDF and ZIP validation. |
+| SQLite Viewer | Read-only table previews, schema, statistics and structural integrity checks; header and sidecar inspection updates supplied. |
+| Timeline | UTC normalization, chronological sorting, category and time-based analytics, charts and CSV export; date-range backend. |
+| File Inspector | Metadata, signature identification, bounded hex previews and SHA-256 comparison. |
+| GUI | Add-on controls and background processing improvements while retaining the main shell. |
+
+These are development changes supplied for integration; their presence and behavior in the final checkout must be confirmed by reviewers.
+
+## Testing and review
+
+From the project root, using the project Python environment:
+
+```sh
+python -m pip install pytest
+python -m compileall cybrot addons
+python -m pytest tests/ -v
+```
+
+Last reported baseline: **77 passed, 1 skipped**. Later changes have not been independently regression-tested.
+
+Use synthetic or authorized test evidence only. Reviewers should check image analysis, deleted-file listing and recovery, manifest hashes, sample carving, SQLite inspection, timeline analytics and File Inspector. Confirm that source contents remain unchanged and that the GUI remains responsive.
+
+### Remaining work
+
+- Complete Disk Forensics GUI testing and recovery accuracy validation.
+- Implement and validate real-format carving; current carving is synthetic-only.
+- Develop controlled SQLite deleted-record recovery experiments and GUI integration.
+- Complete timeline date-range GUI controls and integration tests.
+- Verify Belkasoft X and Autopsy research and practical feature comparison.
+- Run the full regression suite and record reviewer feedback.
+
+## Repository hygiene
+
+Do not commit private evidence, case records, recovered files, credentials, local environments or generated binaries. Review staged files before pushing. Ignore rules do not remove already tracked files. Keep approved synthetic fixtures under version control only after reviewing their contents.
+
 ## Modular design
 
 - `cybrot/` contains shared case services and the plug-in API.
@@ -62,7 +102,7 @@ Cybrot currently references source evidence in place; it does not copy source fi
 
 ## Versioning
 
-The current release is `0.2.0`. See [CHANGELOG.md](CHANGELOG.md) for changes and [VERSION](VERSION) for the release version. The repository excludes generated build folders and release binaries; use the Windows build script to recreate them.
+The base release is `0.2.0`; this development snapshot is not a validated new release. See [CHANGELOG.md](CHANGELOG.md) for changes and [VERSION](VERSION) for the release version. The repository excludes generated build folders and release binaries; use the Windows build script to recreate them.
 
 Close Cybrot before copying or replacing an add-on. Only install add-on code from sources you trust; it runs with your account permissions.
 
