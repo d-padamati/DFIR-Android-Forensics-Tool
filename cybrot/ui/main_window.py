@@ -148,6 +148,9 @@ class CybrotApp(tk.Tk):
         toolbar = tk.Frame(self, bg=c["panel"], padx=18, pady=12)
         toolbar.pack(fill="x")
 
+        ttk.Label(toolbar, text="Evidence is referenced in place • SHA-256 integrity",
+                  style="Muted.TLabel").pack(side="bottom", anchor="e")
+
         self.new_case_btn = RoundedButton(
             toolbar, text="+  New case", command=self.new_case,
             bg=c["accent"], fg="#050505", hover_bg=c["accent_hover"],
@@ -178,8 +181,7 @@ class CybrotApp(tk.Tk):
         self.import_folder_button.pack(side="left", padx=(8, 0))
         self.import_folder_button.set_enabled(False)
 
-        ttk.Label(toolbar, text="Evidence is referenced in place • SHA-256 integrity",
-                  style="Muted.TLabel").pack(side="right")
+
 
         self.notebook = RoundedNotebook(self)
         self.notebook.pack(fill="both", expand=True, padx=16, pady=(16, 16))
@@ -439,8 +441,19 @@ class RoundedNotebook(tk.Frame):
         self.colors = parent.colors
         self.border_radius = 16
         
-        self.tabs_frame = tk.Frame(self, bg="#050505")
-        self.tabs_frame.pack(fill="x", side="top")
+        self.tab_strip = tk.Frame(self, bg="#050505")
+        self.tab_strip.pack(fill="x", side="top")
+        self.tab_canvas = tk.Canvas(self.tab_strip, bg="#050505", height=34,
+                                    highlightthickness=0, bd=0)
+        self.tab_scroll = ttk.Scrollbar(self.tab_strip, orient="horizontal",
+                                        command=self.tab_canvas.xview)
+        self.tab_scroll.pack(side="bottom", fill="x")
+        self.tab_canvas.pack(fill="x")
+        self.tab_canvas.configure(xscrollcommand=self.tab_scroll.set)
+        self.tabs_frame = tk.Frame(self.tab_canvas, bg="#050505")
+        self.tab_canvas.create_window(0, 0, anchor="nw", window=self.tabs_frame)
+        self.tabs_frame.bind("<Configure>", lambda e: self.tab_canvas.configure(
+            scrollregion=self.tab_canvas.bbox("all")))
         
         self.content_bg = tk.Frame(self, bg=self.colors["bg"])
         self.content_bg.pack(fill="both", expand=True)
@@ -488,6 +501,7 @@ class RoundedNotebook(tk.Frame):
             points, smooth=True, splinesteps=32,
             fill=self.colors["panel"], outline=self.colors["border"], width=1, tags="bg_shape"
         )
+        self.container_canvas.tag_lower("bg_shape")
         self.container_canvas.coords(self.window_id, 1, 1)
         self.container_canvas.itemconfigure(
             self.window_id, width=max(1, w - 2), height=max(1, h - 2)
@@ -737,7 +751,7 @@ class RoundedPanel(tk.Frame):
         if not self.winfo_exists():
             return
         height = self.content.winfo_reqheight() + self.radius * 2
-        if int(self.canvas.cget("height")) != height:
+        if self.canvas.winfo_pixels(self.canvas.cget("height")) != height:
             self.canvas.configure(height=height)
 
     def _resize(self, event):
@@ -750,6 +764,7 @@ class RoundedPanel(tk.Frame):
         ]
         self.canvas.create_polygon(points, smooth=True, splinesteps=32,
                                    fill=self.bg, outline=self.border, width=1, tags="panel")
+        self.canvas.tag_lower("panel")
         self.canvas.coords(self.window_id, r, r)
         self.canvas.itemconfigure(self.window_id, width=max(1, w - 2 * r))
 

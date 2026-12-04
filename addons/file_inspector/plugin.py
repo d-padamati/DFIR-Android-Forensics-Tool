@@ -59,6 +59,7 @@ class FileInspectorPlugin:
         evidence_box = ttk.Combobox(
             selector,
             state="readonly",
+            width=1,
         )
 
         evidence_box.pack(
@@ -94,6 +95,8 @@ class FileInspectorPlugin:
             selectbackground="#285d28",
             font=("Consolas", 10),
             wrap="none",
+            width=1,
+            height=5,
             relief="flat",
             padx=12,
             pady=12,

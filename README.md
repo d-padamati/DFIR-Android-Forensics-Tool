@@ -1,13 +1,13 @@
 # Cybrot Android Forensics Tool
 
-**Base release: 0.2.0 | Development snapshot for team review**  
+**Version: 0.3.0 | Development snapshot for team review**  
 Desktop case and Android artifact review tool with a modular core and optional add-ons.
 
 Cybrot is a modular desktop application for organizing Android investigation cases. The core handles case creation, local SQLite metadata, evidence references, hashing, and shared APIs. Optional features load from separate add-on folders.
 
 ## Install from source
 
-Requirements: Windows 10 or later, or macOS 12 or later, and Python 3.10+ with Tkinter. Install the dependencies listed in `requirements.txt`. Disk Forensics also requires The Sleuth Kit command-line tools (`fsstat`, `fls`, `tsk_recover`) for filesystem examination and recovery.
+Requirements: Windows 10 or later, or macOS 12 or later, and Python 3.10+ with Tkinter. Install the dependencies listed in `requirements.txt`, including Pillow. Python 3.12 is recommended for regression testing. Disk Forensics also requires The Sleuth Kit command-line tools (`fsstat`, `fls`, `tsk_recover`) for filesystem examination and recovery.
 
 See [INSTALLATION.md](INSTALLATION.md) for the full requirements installation command, platform prerequisites, and launch instructions.
 
@@ -28,7 +28,7 @@ chmod +x install_macos.sh run_cybrot.sh
 
 Use Python 3.10 or newer with Tkinter. The Python.org installers are recommended; some macOS Python installations may need separate Tcl/Tk support. The installer creates a project-local `.venv` and installs `requirements.txt` into it. Check the current requirements file for runtime dependencies.
 
-Alternatively, run without a virtual environment using `python app.py` (Windows) or `python3 app.py` (macOS).
+After installing runtime dependencies into your selected interpreter, you may run without a virtual environment using `python app.py` (Windows) or `python3 app.py` (macOS).
 
 ## Build a standalone Windows folder
 
@@ -102,7 +102,7 @@ Do not commit private evidence, case records, recovered files, credentials, loca
 
 ## Versioning
 
-The base release is `0.2.0`; this development snapshot is not a validated new release. See [CHANGELOG.md](CHANGELOG.md) for changes and [VERSION](VERSION) for the release version. The repository excludes generated build folders and release binaries; use the Windows build script to recreate them.
+The current development version is `0.3.0`; this snapshot is not a validated new release. See [CHANGELOG.md](CHANGELOG.md) for changes and [VERSION](VERSION) for the release version. The repository excludes generated build folders and release binaries; use the Windows build script to recreate them.
 
 Close Cybrot before copying or replacing an add-on. Only install add-on code from sources you trust; it runs with your account permissions.
 

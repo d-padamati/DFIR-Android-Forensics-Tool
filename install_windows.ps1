@@ -40,4 +40,6 @@ if ($LASTEXITCODE -ne 0) {
 }
 & $venvPython -m pip install -r (Join-Path $projectRoot "requirements.txt")
 if ($LASTEXITCODE -ne 0) { throw "Could not install Cybrot requirements." }
+& $venvPython -c "import tkinter; from PIL import Image, ImageTk"
+if ($LASTEXITCODE -ne 0) { throw "Runtime dependency check failed." }
 Write-Host "Cybrot is installed. Start it with: .\run_cybrot.ps1"

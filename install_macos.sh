@@ -23,4 +23,5 @@ if [ ! -x "$PROJECT_DIR/.venv/bin/python" ]; then
   "$PYTHON" -m venv "$PROJECT_DIR/.venv"
 fi
 "$PROJECT_DIR/.venv/bin/python" -m pip install -r "$PROJECT_DIR/requirements.txt"
+"$PROJECT_DIR/.venv/bin/python" -c "import tkinter; from PIL import Image, ImageTk"
 echo "Cybrot is installed. Start it with: ./run_cybrot.sh"
