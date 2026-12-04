@@ -47,5 +47,12 @@ if errorlevel 1 (
     exit /b 1
 )
 
+".venv\Scripts\python.exe" -c "import tkinter; from PIL import Image, ImageTk"
+if errorlevel 1 (
+    echo Runtime dependency check failed.
+    pause
+    exit /b 1
+)
+
 echo Cybrot is installed. Start it with run_cybrot.cmd.
 pause

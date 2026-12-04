@@ -91,11 +91,14 @@ class DiskForensics:
             text="Forensic examination results",
             padding=8,
         )
-        output_frame.pack(fill="both", expand=True, pady=8)
+        
 
         output = tk.Text(
             output_frame,
-            height=18,
+            height=5,
+            background="#101010",
+            foreground="#f2f2f2",
+            insertbackground="#39ff14",
             wrap="word",
             font=("Consolas", 10),
             state="disabled",
@@ -115,7 +118,7 @@ class DiskForensics:
             text="Select a disk image to begin.",
             foreground="#64778c",
         )
-        status.pack(anchor="w", pady=4)
+        
 
         events = queue.Queue()
 
@@ -155,11 +158,13 @@ class DiskForensics:
                 title="Select RAW disk image",
                 filetypes=[
                     ("RAW disk images", "*.img *.raw *.dd"),
-                    ("All files", "*.*"),
                 ],
             )
 
             if path:
+                if Path(path).suffix.lower() not in {".img", ".raw", ".dd"}:
+                    context.notify("Unsupported image", "Select a RAW .img, .raw or .dd image. E01 is not supported by this workflow.")
+                    return
                 selected_path.set(path)
                 recovery_directory.set("")
                 status.configure(text="Image selected. Ready for analysis.")
@@ -534,7 +539,7 @@ class DiskForensics:
             offset_frame,
             text="Use 0 for a whole image; enter the partition start sector for a partition.",
             foreground="#64778c",
-        ).pack(side="left")
+        ).pack(side="bottom", anchor="w")
 
         analyze_button = ttk.Button(
             controls,
@@ -568,10 +573,10 @@ class DiskForensics:
             recovery_frame,
             textvariable=recovery_directory,
             state="readonly",
-        ).pack(side="left", fill="x", expand=True, padx=(0, 8))
+        ).pack(fill="x")
 
         recovery_buttons = ttk.Frame(recovery_frame)
-        recovery_buttons.pack(side="right")
+        recovery_buttons.pack(fill="x", pady=(6, 0))
 
         destination_button = ttk.Button(
             recovery_buttons,
@@ -612,6 +617,8 @@ class DiskForensics:
             carve_button,
         ]
 
+        status.pack(anchor="w", pady=4)
+        output_frame.pack(fill="both", expand=True, pady=8)
         parent.after(100, poll_events)
 
 

@@ -8,7 +8,7 @@ This guide explains what to install, how to install the Python requirements, and
 - Python 3.10 or newer.
 - Tkinter, included with the recommended Python.org installers. Tkinter provides the desktop interface and must be present in the Python installation; `pip` cannot install it from `requirements.txt`.
 
-The standard library already provides SQLite support (`sqlite3`), file hashing, and the other runtime modules. The root `requirements.txt` is the runtime dependency list. It is intentionally empty of package entries today, and the install command still works.
+The standard library provides SQLite support (`sqlite3`) and file hashing. The root `requirements.txt` is the runtime dependency list. It includes Pillow for logo rendering and animation. Python 3.12 is recommended for regression testing.
 
 ## Windows
 
@@ -54,6 +54,6 @@ If Cybrot reports that Tkinter is missing, install a Python distribution that in
 
 ## What the install command does
 
-`python -m pip install -r requirements.txt` asks pip to install every third-party runtime package listed in the file into the currently selected Python environment. Cybrot presently has no such packages, so pip has nothing extra to download. The operating system's Python installer provides Python and Tkinter; the requirements file cannot install either one.
+`python -m pip install -r requirements.txt` asks pip to install every third-party runtime package listed in the file into the currently selected Python environment. Cybrot requires Pillow, which pip installs into the selected environment. The operating system's Python installer provides Python and Tkinter; the requirements file cannot install either one.
 
 `requirements-build.txt` is separate and is only for creating the standalone Windows bundle with PyInstaller. It is not needed to run Cybrot from source.

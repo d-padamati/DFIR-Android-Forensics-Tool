@@ -2,6 +2,14 @@
 
 Notable project changes are recorded here. Version numbers follow Semantic Versioning where practical.
 
+## Unreleased — report fixes
+
+- Declare Pillow and check runtime imports after installation.
+- Convert Tk screen distances using Tk pixel conversion.
+- Add horizontal tab navigation and adjust module layouts.
+- Clarify RAW-only disk image selection and synchronize documentation.
+- Windows GUI regression testing pending.
+
 ## 0.3.0 — 2026-11-05
 
 - Added in-process case, evidence, analysis, integrity, audit, timeline, SQLite-view, and report services.
